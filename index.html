@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Onboarding Checklist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1 data-i18n="appTitle">New Hire Checklist</h1>
+
+    <select id="language">
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+    </select>
+
+    <div>
+        <h2 data-i18n="employeeInfo">Employee Information</h2>
+        <div>
+            <label for="name" data-i18n="employeeName">Employee name</label>
+            <input id="name" type="text" data-i18n-placeholder="placeholderName" placeholder="Full Name">
+        </div>
+        <div>
+            <label for="cpf">CPF</label>
+            <input id="cpf" type="text" placeholder="000.000.000-00">
+        </div>
+        <div>
+            <label for="department" data-i18n="department">Department</label>
+            <select id="department">
+                <option value="" data-i18n="selectDepartment">Select a department...</option>
+                <option value="adm" data-i18n="dept_adm">Administration (ADM)</option>
+                <option value="after_sales" data-i18n="dept_afterSales">After-Sales</option>
+                <option value="crm" data-i18n="dept_crm">CRM</option>
+                <option value="reception" data-i18n="dept_reception">Reception</option>
+                <option value="sales" data-i18n="dept_sales">Sales</option>
+            </select>
+        </div>
+        <div>
+            <label for="role" data-i18n="role">Role</label>
+            <input id="role" type="text" data-i18n-placeholder="placeholderRole" placeholder="Job Title">
+        </div>
+        <div>
+            <label for="start_date" data-i18n="startDate">Start date</label>
+            <input id="start_date" type="date">
+        </div>
+    </div>
+
+    <div id="checklist_section" hidden>
+        <h2 id="checklist_title"></h2>
+
+        <h3 data-i18n="departmentTasksTitle">Department Tasks</h3>
+        <div id="department_tasks"></div>
+
+        <h3 data-i18n="completionTasksTitle">Completion Tasks</h3>
+        <div id="completion_tasks"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
