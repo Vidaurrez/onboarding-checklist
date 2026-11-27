@@ -18,6 +18,7 @@ const texts = {
         departmentTasksTitle: "Department Tasks",
         completionTasksTitle: "Completion Tasks",
         checklistTitle: "{department} Checklist",
+        progressText: "{done} of {total} done",
 
         //Checkbox
         email: "Set up the employee’s email account.",
@@ -52,6 +53,7 @@ const texts = {
         departmentTasksTitle: "Tarefas do Departamento",
         completionTasksTitle: "Tarefas de Conclusão",
         checklistTitle: "Checklist de {department}",
+        progressText: "{done} de {total} concluídas",
 
         // Checkbox
         email: "Configurar a conta de e-mail do funcionário.",

@@ -11,6 +11,7 @@ function applyLanguage() {
         element.placeholder = texts[language][element.dataset.i18nPlaceholder];
     }
     updateTitle();
+    updateProgress();
     document.documentElement.lang = language;
 }
 
@@ -20,6 +21,21 @@ function updateTitle() {
     }
 }
 
+function updateProgress() {
+    const boxes = section.querySelectorAll('input[type="checkbox"]');
+    const checked = section.querySelectorAll('input[type="checkbox"]:checked');
+
+    if (boxes.length === 0) {
+        return;
+    }
+
+    progressBar.max = boxes.length;
+    progressBar.value = checked.length;
+    progressText.textContent = texts[language].progressText
+        .replace("{done}", checked.length)
+        .replace("{total}", boxes.length);
+}
+
 
 
 const department = document.getElementById("department");
@@ -27,6 +43,8 @@ const section = document.getElementById("checklist_section");
 const title = document.getElementById("checklist_title");
 const departmentTasks = document.getElementById("department_tasks");
 const completionTasks = document.getElementById("completion_tasks");
+const progressText = document.getElementById("progress_text");
+const progressBar = document.getElementById("progress_bar");
 const languageSelect = document.getElementById("language");
 
 languageSelect.addEventListener("change", function () {
@@ -62,6 +80,7 @@ function createRow(id) {
 
     input.type = "checkbox";
     input.id = "task_" + id;
+    input.addEventListener("change", updateProgress);
     label.htmlFor = "task_" + id;
     label.dataset.i18n = id;
 
