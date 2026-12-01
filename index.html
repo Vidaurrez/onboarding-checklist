@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
     <title>Onboarding Checklist</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,7 +13,7 @@
     <div class="top">
         <h1 data-i18n="appTitle">New Hire Checklist</h1>
 
-        <select id="language">
+        <select id="language" aria-label="Language">
             <option value="en">English</option>
             <option value="pt">Português</option>
         </select>

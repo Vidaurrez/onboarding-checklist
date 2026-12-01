@@ -66,10 +66,18 @@ const completionTasks = document.getElementById("completion_tasks");
 const progressText = document.getElementById("progress_text");
 const progressCount = document.getElementById("progress_count");
 const progressSegments = document.getElementById("progress_segments");
+const STORAGE_KEY = "onboarding_state";
+const fieldIds = ["name", "cpf", "department", "role", "start_date"];
+const LANGUAGE_KEY = "onboarding_language";
 const languageSelect = document.getElementById("language");
 
 languageSelect.addEventListener("change", function () {
     language = languageSelect.value;
+    try {
+        localStorage.setItem(LANGUAGE_KEY, language);
+    } catch (error) {
+        // Storage is blocked: the language just won't be remembered
+    }
     applyLanguage();
 });
 
@@ -112,6 +120,59 @@ function createRow(id) {
     return row;
 }
 
+function saveState() {
+    const state = { fields: {}, checked: [] };
 
+    for (const id of fieldIds) {
+        state.fields[id] = document.getElementById(id).value;
+    }
 
+    const checkedBoxes = section.querySelectorAll('input[type="checkbox"]:checked');
+    for (const box of checkedBoxes) {
+        state.checked.push(box.id);
+    }
+
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function loadState() {
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    if (!saved) {
+        return;
+    }
+
+    try {
+        const state = JSON.parse(saved);
+
+        for (const id of fieldIds) {
+            if (state.fields[id]) {
+                document.getElementById(id).value = state.fields[id];
+            }
+        }
+
+        department.dispatchEvent(new Event("change"));
+
+        for (const id of state.checked) {
+            document.getElementById(id).checked = true;
+        }
+
+        updateProgress();
+    } catch (error) {
+        sessionStorage.removeItem(STORAGE_KEY);
+    }
+}
+
+document.addEventListener("input", saveState);
+document.addEventListener("change", saveState);
+
+try {
+    const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
+    if (savedLanguage && texts[savedLanguage]) {
+        language = savedLanguage;
+        languageSelect.value = savedLanguage;
+    }
+} catch (error) {
+    // Storage is blocked: keep the default language
+}
 applyLanguage();
+loadState();
