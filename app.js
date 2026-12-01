@@ -29,12 +29,32 @@ function updateProgress() {
         return;
     }
 
-    progressBar.max = boxes.length;
-    progressBar.value = checked.length;
+    progressCount.textContent = checked.length + "/" + boxes.length;
     progressText.textContent = texts[language].progressText
         .replace("{done}", checked.length)
         .replace("{total}", boxes.length);
+
+    progressSegments.innerHTML = "";
+    for (let i = 0; i < boxes.length; i++) {
+        const segment = document.createElement("div");
+        segment.className = "segment";
+        if (i < checked.length) {
+            segment.className = "segment done";
+        }
+        progressSegments.appendChild(segment);
+    }
 }
+
+const cpfInput = document.getElementById("cpf");
+
+  cpfInput.addEventListener("input", () => {
+    cpfInput.value = cpfInput.value
+      .replace(/\D/g, "")
+      .slice(0, 11)
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d)/, "$1.$2")
+      .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+  });
 
 
 
@@ -44,7 +64,8 @@ const title = document.getElementById("checklist_title");
 const departmentTasks = document.getElementById("department_tasks");
 const completionTasks = document.getElementById("completion_tasks");
 const progressText = document.getElementById("progress_text");
-const progressBar = document.getElementById("progress_bar");
+const progressCount = document.getElementById("progress_count");
+const progressSegments = document.getElementById("progress_segments");
 const languageSelect = document.getElementById("language");
 
 languageSelect.addEventListener("change", function () {
@@ -75,6 +96,7 @@ function fillList(target, ids) {
 
 function createRow(id) {
     const row = document.createElement("div");
+    row.className = "task";
     const input = document.createElement("input");
     const label = document.createElement("label");
 
@@ -89,5 +111,7 @@ function createRow(id) {
 
     return row;
 }
+
+
 
 applyLanguage();

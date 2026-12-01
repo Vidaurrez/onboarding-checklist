@@ -8,55 +8,64 @@
 </head>
 
 <body>
-    <h1 data-i18n="appTitle">New Hire Checklist</h1>
+    <div class="top">
+        <h1 data-i18n="appTitle">New Hire Checklist</h1>
 
-    <select id="language">
-        <option value="en">English</option>
-        <option value="pt">Português</option>
-    </select>
-
-    <div>
-        <h2 data-i18n="employeeInfo">Employee Information</h2>
-        <div>
-            <label for="name" data-i18n="employeeName">Employee name</label>
-            <input id="name" type="text" data-i18n-placeholder="placeholderName" placeholder="Full Name">
-        </div>
-        <div>
-            <label for="cpf">CPF</label>
-            <input id="cpf" type="text" placeholder="000.000.000-00">
-        </div>
-        <div>
-            <label for="department" data-i18n="department">Department</label>
-            <select id="department">
-                <option value="" data-i18n="selectDepartment">Select a department...</option>
-                <option value="adm" data-i18n="dept_adm">Administration (ADM)</option>
-                <option value="after_sales" data-i18n="dept_afterSales">After-Sales</option>
-                <option value="crm" data-i18n="dept_crm">CRM</option>
-                <option value="reception" data-i18n="dept_reception">Reception</option>
-                <option value="sales" data-i18n="dept_sales">Sales</option>
-            </select>
-        </div>
-        <div>
-            <label for="role" data-i18n="role">Role</label>
-            <input id="role" type="text" data-i18n-placeholder="placeholderRole" placeholder="Job Title">
-        </div>
-        <div>
-            <label for="start_date" data-i18n="startDate">Start date</label>
-            <input id="start_date" type="date">
-        </div>
+        <select id="language">
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+        </select>
     </div>
 
-    <div id="checklist_section" hidden>
-        <h2 id="checklist_title"></h2>
+    <div class="columns">
+        <div class="card" id="employee_card">
+            <h2 data-i18n="employeeInfo">Employee Information</h2>
+            <div class="field">
+                <label for="name" data-i18n="employeeName">Employee name</label>
+                <input id="name" type="text" data-i18n-placeholder="placeholderName" placeholder="Full Name">
+            </div>
+            <div class="field">
+                <label for="cpf">CPF</label>
+                <input id="cpf" type="text" inputmode="numeric" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
+                    placeholder="000.000.000-00">
+            </div>
+            <div class="field">
+                <label for="department" data-i18n="department">Department</label>
+                <select id="department">
+                    <option value="" data-i18n="selectDepartment">Select a department...</option>
+                    <option value="adm" data-i18n="dept_adm">Administration (ADM)</option>
+                    <option value="after_sales" data-i18n="dept_afterSales">After-Sales</option>
+                    <option value="crm" data-i18n="dept_crm">CRM</option>
+                    <option value="reception" data-i18n="dept_reception">Reception</option>
+                    <option value="sales" data-i18n="dept_sales">Sales</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="role" data-i18n="role">Role</label>
+                <input id="role" type="text" data-i18n-placeholder="placeholderRole" placeholder="Job Title">
+            </div>
+            <div class="field">
+                <label for="start_date" data-i18n="startDate">Start date</label>
+                <input id="start_date" type="date">
+            </div>
+        </div>
 
-        <p id="progress_text"></p>
-        <progress id="progress_bar" value="0" max="1" aria-labelledby="progress_text"></progress>
 
-        <h3 data-i18n="departmentTasksTitle">Department Tasks</h3>
-        <div id="department_tasks"></div>
+        <div class="card" id="checklist_section" hidden>
+            <h2 id="checklist_title"></h2>
 
-        <h3 data-i18n="completionTasksTitle">Completion Tasks</h3>
-        <div id="completion_tasks"></div>
+            <div class="progress_row">
+                <strong id="progress_count"></strong>
+                <span id="progress_text"></span>
+            </div>
+            <div id="progress_segments" class="segments" aria-hidden="true"></div>
+
+            <h3 data-i18n="departmentTasksTitle">Department Tasks</h3>
+            <div id="department_tasks"></div>
+
+            <h3 data-i18n="completionTasksTitle">Completion Tasks</h3>
+            <div id="completion_tasks"></div>
+        </div>
     </div>
 
     <script src="data.js"></script>
